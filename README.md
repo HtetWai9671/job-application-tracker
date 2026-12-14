@@ -62,8 +62,8 @@ Server actions validate input with Zod, then read and write through Prisma. The 
 Requirements: Node.js 22 (20+ should work), npm, and PostgreSQL.
 
 ```bash
-git clone <your-repo-url>
-cd <repo>
+git clone https://github.com/HtetWai9671/job-application-tracker.git
+cd job-application-tracker
 cp .env.example .env
 ```
 
