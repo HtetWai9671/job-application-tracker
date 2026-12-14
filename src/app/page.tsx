@@ -1,69 +1,116 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
 
-export default function Home() {
+import { ButtonLink } from "@/components/button";
+import { Logo } from "@/components/logo";
+import { StatusBadge } from "@/components/status-badge";
+import { getOptionalUser } from "@/lib/current-user";
+
+const preview = [
+  { company: "Stripe", role: "Full-Stack Engineer", location: "Dublin", status: "INTERVIEWING" as const },
+  { company: "Monzo", role: "Graduate Software Engineer", location: "London", status: "OFFER" as const },
+  { company: "Linear", role: "Software Engineer", location: "Remote", status: "WISHLIST" as const },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="landing-glow min-h-full">
+      <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col px-5">
+        <header className="flex items-center justify-between gap-4 py-5">
+          <Logo />
+          <Suspense fallback={<div className="h-10 w-40 animate-pulse rounded-full bg-wash" />}>
+            <HomeAuth />
+          </Suspense>
+        </header>
+        <main className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+          <div>
+            <p className="text-sm font-medium tracking-[0.16em] text-copper uppercase">Job search, kept in order</p>
+            <h1 className="mt-4 max-w-xl font-serif text-5xl leading-[1.05] tracking-tight text-ink sm:text-6xl">
+              Every application, from wishlist to <span className="text-copper italic">offer</span>.
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-8 text-muted">
+              Meridian is a private tracker for the roles you want, the ones you have sent, and the interviews
+              still on the calendar.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/sign-up">Start tracking</ButtonLink>
+              <ButtonLink href="/sign-in" variant="secondary">
+                Sign in
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-line bg-card/90 p-5 shadow-[0_24px_60px_rgb(28_25_21/0.08)]">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">This week</p>
+              <p className="text-sm text-muted">Sample</p>
+            </div>
+            <dl className="mt-4 grid grid-cols-3 gap-3">
+              <Stat label="Interviewing" value="3" />
+              <Stat label="Response" value="67%" />
+              <Stat label="Upcoming" value="3" />
+            </dl>
+            <ul className="mt-5 flex flex-col gap-2">
+              {preview.map((item) => (
+                <li key={item.company} className="flex items-center justify-between gap-3 rounded-2xl bg-paper px-3 py-3">
+                  <div>
+                    <p className="font-medium">{item.company}</p>
+                    <p className="text-sm text-muted">
+                      {item.role} · {item.location}
+                    </p>
+                  </div>
+                  <StatusBadge status={item.status} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </main>
+        <section className="grid gap-4 border-t border-line py-10 sm:grid-cols-3">
+          <Feature title="One list" body="Search, filter by status, and sort by the day you applied." />
+          <Feature title="Every round" body="Log phone screens, technicals, HR chats, and onsites on the role they belong to." />
+          <Feature title="A clear rate" body="See how often applications turn into a reply, and which interviews are next." />
+        </section>
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-sm text-muted">
+          <p>Meridian</p>
+          <p>
+            <Link href="/sign-in" className="hover:text-ink">
+              Demo sign-in
+            </Link>
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+async function HomeAuth() {
+  const user = await getOptionalUser();
+  if (user) {
+    return <ButtonLink href="/dashboard">Open tracker</ButtonLink>;
+  }
+  return (
+    <div className="flex items-center gap-2">
+      <ButtonLink href="/sign-in" variant="ghost">
+        Sign in
+      </ButtonLink>
+      <ButtonLink href="/sign-up">Create account</ButtonLink>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-2xl bg-paper px-3 py-3">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-1 font-serif text-2xl">{value}</dd>
+    </div>
+  );
+}
+
+function Feature({ title, body }: { title: string; body: string }) {
+  return (
+    <div>
+      <h2 className="font-serif text-xl">{title}</h2>
+      <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
     </div>
   );
 }
